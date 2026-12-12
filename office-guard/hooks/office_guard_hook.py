@@ -376,7 +376,8 @@ def post(data):
 
 def main():
     try:
-        data = json.load(sys.stdin)
+        # 윈도우의 기본 글자 방식(cp949)으로 읽으면 한글 경로가 깨져 막지 못한다 - 바이트를 받아 UTF-8 로 읽는다
+        data = json.loads(sys.stdin.buffer.read().decode("utf-8", "replace"))
     except Exception:
         return
     sys.stdout.reconfigure(encoding="utf-8")
